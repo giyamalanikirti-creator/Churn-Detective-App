@@ -386,35 +386,35 @@ const Dashboard = () => {
                   </CardHeader>
                   <CardContent className="space-y-6">
                     <div>
-                      <h3 className="text-xl font-semibold text-slate-900 mb-4">{mockRecommendation.name}</h3>
-                      <p className="text-slate-700 leading-relaxed">{mockRecommendation.description}</p>
+                      <h3 className="text-xl font-semibold text-slate-900 mb-4">{recommendation.name}</h3>
+                      <p className="text-slate-700 leading-relaxed">{recommendation.description}</p>
                     </div>
 
                     <div className="grid grid-cols-4 gap-4">
                       <div className="bg-white p-4 rounded-lg border-2">
                         <div className="text-sm text-slate-500 mb-1">Effort Level</div>
-                        <Badge variant={mockRecommendation.effort === 'Low' ? 'default' : mockRecommendation.effort === 'Medium' ? 'secondary' : 'destructive'} className="text-base">
-                          {mockRecommendation.effort}
+                        <Badge variant={recommendation.effort === 'Low' ? 'default' : recommendation.effort === 'Medium' ? 'secondary' : 'destructive'} className="text-base">
+                          {recommendation.effort}
                         </Badge>
                       </div>
                       <div className="bg-white p-4 rounded-lg border-2">
                         <div className="text-sm text-slate-500 mb-1">Confidence Score</div>
-                        <div className="text-2xl font-bold text-teal-600">{mockRecommendation.confidenceScore}/10</div>
+                        <div className="text-2xl font-bold text-teal-600">{recommendation.confidenceScore}/10</div>
                       </div>
                       <div className="bg-white p-4 rounded-lg border-2">
                         <div className="text-sm text-slate-500 mb-1">Churn Reduction</div>
-                        <div className="text-2xl font-bold text-green-600">{mockRecommendation.projectedChurnReduction}%</div>
+                        <div className="text-2xl font-bold text-green-600">{recommendation.projectedChurnReduction}%</div>
                       </div>
                       <div className="bg-white p-4 rounded-lg border-2">
                         <div className="text-sm text-slate-500 mb-1">Timeline</div>
-                        <div className="text-lg font-semibold text-slate-900">{mockRecommendation.timeline}</div>
+                        <div className="text-lg font-semibold text-slate-900">{recommendation.timeline}</div>
                       </div>
                     </div>
 
                     <div>
                       <h4 className="font-semibold text-slate-900 mb-3">Key Action Items</h4>
                       <ul className="space-y-2">
-                        {mockRecommendation.keyActions.map((action, index) => (
+                        {recommendation.keyActions.map((action, index) => (
                           <li key={index} className="flex items-start gap-3">
                             <div className="w-6 h-6 bg-teal-600 text-white rounded-full flex items-center justify-center text-sm font-semibold flex-shrink-0 mt-0.5">
                               {index + 1}
