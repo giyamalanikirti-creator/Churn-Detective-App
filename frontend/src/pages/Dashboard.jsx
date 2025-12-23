@@ -303,7 +303,7 @@ const Dashboard = () => {
 
               {/* Top Correlations Tab */}
               <TabsContent value="correlations" className="space-y-6">
-                {mockCorrelations.map((correlation, index) => (
+                {correlations.map((correlation, index) => (
                   <Card key={correlation.id} className="border-2 shadow-lg hover:shadow-xl transition-shadow duration-300">
                     <CardHeader>
                       <div className="flex items-start justify-between">
