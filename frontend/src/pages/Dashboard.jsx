@@ -67,6 +67,31 @@ const Dashboard = () => {
     );
   };
 
+  const handleCSVUpload = async (event) => {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    setLoading(true);
+    try {
+      const formData = new FormData();
+      formData.append('file', file);
+
+      const response = await axios.post(`${API}/analysis/upload-csv`, formData, {
+        headers: {
+          'Content-Type': 'multipart/form-data'
+        }
+      });
+
+      setUserData(response.data.user_data);
+      toast.success(`CSV uploaded successfully! ${response.data.count} users loaded.`);
+    } catch (error) {
+      console.error('Error uploading CSV:', error);
+      toast.error('Failed to upload CSV file.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
   const handleExportSurvey = () => {
     const surveyText = surveyQuestions.map((q, i) => `${i + 1}. ${q.question}`).join('\n\n');
     const blob = new Blob([surveyText], { type: 'text/plain' });
@@ -75,6 +100,7 @@ const Dashboard = () => {
     a.href = url;
     a.download = 'churn-survey.txt';
     a.click();
+    toast.success('Survey exported successfully!');
   };
 
   return (
