@@ -158,7 +158,7 @@ const Dashboard = () => {
               <div className="mt-4 p-6 border-2 border-dashed border-slate-300 rounded-lg text-center">
                 <Upload className="w-12 h-12 text-slate-400 mx-auto mb-3" />
                 <p className="text-sm text-slate-600 mb-2">Drag and drop your CSV file here, or click to browse</p>
-                <Input type="file" accept=".csv" className="max-w-xs mx-auto" />
+                <Input type="file" accept=".csv" className="max-w-xs mx-auto" onChange={handleCSVUpload} disabled={loading} />
               </div>
             )}
             {!analysisGenerated && (
@@ -166,8 +166,16 @@ const Dashboard = () => {
                 onClick={handleGenerateAnalysis}
                 className="mt-6 bg-gradient-to-r from-teal-500 to-blue-600 hover:from-teal-600 hover:to-blue-700"
                 size="lg"
+                disabled={loading}
               >
-                Generate AI Analysis
+                {loading ? (
+                  <>
+                    <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                    Generating Analysis...
+                  </>
+                ) : (
+                  'Generate AI Analysis'
+                )}
               </Button>
             )}
           </CardContent>
