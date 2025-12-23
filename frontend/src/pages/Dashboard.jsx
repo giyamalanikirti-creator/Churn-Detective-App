@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import axios from 'axios';
 import { Button } from '../components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../components/ui/tabs';
@@ -9,21 +10,55 @@ import { Progress } from '../components/ui/progress';
 import { Textarea } from '../components/ui/textarea';
 import { Label } from '../components/ui/label';
 import { Input } from '../components/ui/input';
-import { TrendingDown, Upload, Database, BarChart3, FileText, Target, Send, Download, ChevronLeft } from 'lucide-react';
+import { TrendingDown, Upload, Database, BarChart3, FileText, Target, Send, Download, ChevronLeft, Loader2 } from 'lucide-react';
 import { mockUserData, mockCorrelations, mockSurveyQuestions, mockRecommendation, mockKPIs } from '../mock';
+import { toast } from 'sonner';
+
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+const API = `${BACKEND_URL}/api`;
 
 const Dashboard = () => {
   const navigate = useNavigate();
   const [dataSource, setDataSource] = useState('mock');
   const [analysisGenerated, setAnalysisGenerated] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [userData, setUserData] = useState(mockUserData);
+  const [kpis, setKpis] = useState(mockKPIs);
+  const [correlations, setCorrelations] = useState(mockCorrelations);
   const [surveyQuestions, setSurveyQuestions] = useState(mockSurveyQuestions);
+  const [recommendation, setRecommendation] = useState(mockRecommendation);
   const [selectedCorrelation, setSelectedCorrelation] = useState(null);
 
-  const handleGenerateAnalysis = () => {
-    // Simulate AI analysis generation
-    setTimeout(() => {
+  const handleGenerateAnalysis = async () => {
+    setLoading(true);
+    try {
+      // Call the API to generate analysis
+      const response = await axios.post(`${API}/analysis/generate`, {
+        data_source: dataSource,
+        user_data: userData
+      });
+
+      // Update state with API response
+      setKpis(response.data.kpis);
+      setCorrelations(response.data.correlations);
+      setSurveyQuestions(response.data.survey_questions);
+      setRecommendation(response.data.recommendation);
       setAnalysisGenerated(true);
-    }, 500);
+      
+      toast.success('AI analysis generated successfully!');
+    } catch (error) {
+      console.error('Error generating analysis:', error);
+      toast.error('Failed to generate analysis. Using fallback data.');
+      
+      // Use mock data as fallback
+      setKpis(mockKPIs);
+      setCorrelations(mockCorrelations);
+      setSurveyQuestions(mockSurveyQuestions);
+      setRecommendation(mockRecommendation);
+      setAnalysisGenerated(true);
+    } finally {
+      setLoading(false);
+    }
   };
 
   const handleQuestionChange = (id, newQuestion) => {
