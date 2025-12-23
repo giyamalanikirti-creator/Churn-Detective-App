@@ -67,6 +67,9 @@ async def get_status_checks():
     
     return status_checks
 
+# Include analysis router
+api_router.include_router(analysis_router)
+
 # Include the router in the main app
 app.include_router(api_router)
 
