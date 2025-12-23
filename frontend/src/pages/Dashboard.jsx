@@ -188,31 +188,31 @@ const Dashboard = () => {
               <Card className="border-2 hover:shadow-lg transition-shadow duration-300">
                 <CardHeader className="pb-3">
                   <CardDescription>Current Churn Rate</CardDescription>
-                  <CardTitle className="text-3xl font-bold text-red-600">{mockKPIs.currentChurnRate}%</CardTitle>
+                  <CardTitle className="text-3xl font-bold text-red-600">{kpis.currentChurnRate}%</CardTitle>
                 </CardHeader>
               </Card>
               <Card className="border-2 hover:shadow-lg transition-shadow duration-300 bg-gradient-to-br from-teal-50 to-blue-50">
                 <CardHeader className="pb-3">
                   <CardDescription>Projected Reduction</CardDescription>
-                  <CardTitle className="text-3xl font-bold text-teal-600">{mockKPIs.projectedChurnReduction}%</CardTitle>
+                  <CardTitle className="text-3xl font-bold text-teal-600">{kpis.projectedChurnReduction}%</CardTitle>
                 </CardHeader>
               </Card>
               <Card className="border-2 hover:shadow-lg transition-shadow duration-300">
                 <CardHeader className="pb-3">
                   <CardDescription>Affected Users</CardDescription>
-                  <CardTitle className="text-3xl font-bold text-slate-900">{mockKPIs.affectedUsers}</CardTitle>
+                  <CardTitle className="text-3xl font-bold text-slate-900">{kpis.affectedUsers}</CardTitle>
                 </CardHeader>
               </Card>
               <Card className="border-2 hover:shadow-lg transition-shadow duration-300">
                 <CardHeader className="pb-3">
                   <CardDescription>Potential MRR Saved</CardDescription>
-                  <CardTitle className="text-3xl font-bold text-green-600">${mockKPIs.potentialMRRSaved.toLocaleString()}</CardTitle>
+                  <CardTitle className="text-3xl font-bold text-green-600">${kpis.potentialMRRSaved.toLocaleString()}</CardTitle>
                 </CardHeader>
               </Card>
               <Card className="border-2 hover:shadow-lg transition-shadow duration-300">
                 <CardHeader className="pb-3">
                   <CardDescription>Confidence Score</CardDescription>
-                  <CardTitle className="text-3xl font-bold text-blue-600">{mockKPIs.confidenceScore}/10</CardTitle>
+                  <CardTitle className="text-3xl font-bold text-blue-600">{kpis.confidenceScore}/10</CardTitle>
                 </CardHeader>
               </Card>
             </div>
