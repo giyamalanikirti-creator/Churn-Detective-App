@@ -261,7 +261,7 @@ const Dashboard = () => {
                           </TableRow>
                         </TableHeader>
                         <TableBody>
-                          {mockUserData.map((user) => (
+                          {userData.map((user) => (
                             <TableRow key={user.user_id}>
                               <TableCell className="font-medium">{user.user_id}</TableCell>
                               <TableCell>
